@@ -61,4 +61,6 @@ Un message d’erreur nous est envoyé par le site expliquant qu’il y a potent
 Puis retourner sur le client-1 et effectuer la commande "links http://www.formation.lab/" pour vérifier si mes modifications 
  on marcher et la page par défaut est bien afficher. De plus les paquets sur Wireshark sont bien transmis et reçu.
 
+![solu 2](https://github.com/Dorian-kw/Dorian_K-Troubleshooting-Web/assets/156319237/6326161d-98e2-4a8f-8fca-923e0ed9df54)
+![solu 3](https://github.com/Dorian-kw/Dorian_K-Troubleshooting-Web/assets/156319237/efc3ec67-85e4-41a9-a699-e1b3d91bc13b)
 
