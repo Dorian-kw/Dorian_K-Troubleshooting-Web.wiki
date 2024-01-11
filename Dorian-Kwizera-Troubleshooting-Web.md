@@ -38,10 +38,27 @@ Lorsque que le numéro de port est modifier, je peux retourner sur client-1 pour
 Commande :
 * links http://www.formation.lab : Links me permet de visualiser la page web http://www.formation.lab/ via le terminal. Ici on observe une erreur "404 Not Found"
 
+![commande 1](https://github.com/Dorian-kw/Dorian_K-Troubleshooting-Web/assets/156319237/266378ed-bea6-4a71-859d-69c246acded7)
+
+* Wireshark : Wireshark situé au niveau du client va me permettre de vérifier et situer les pertes de paquet entre le client et le server web.
+
+![commande 2](https://github.com/Dorian-kw/Dorian_K-Troubleshooting-Web/assets/156319237/f2d636ec-903b-45d3-9aad-68081458b193)
+
 
 
 ## Problème
+Un message d’erreur nous est envoyé par le site expliquant qu’il y a potentiellement un problème de configuration. Il faut prendre aussi en compte qu'il y a bien une discussion entre le client et le serveur et aucune perte.
 
 ## Solution
+* D'abord, il faut vérifier avec attention le fichier de configuration "/etc/apache2/apache2.conf". On peut y voir que la ligne "DirectoryIndex index.html" qui permet d'indiquer quel fichier doit être utilisé comme page d'index par défaut n'est pas là.
+![solu 1](https://github.com/Dorian-kw/Dorian_K-Troubleshooting-Web/assets/156319237/1fd4b00e-4c44-44c9-8158-042cc8623919)
+
+* Voici le document après avoir rajouter cette ligne
+
+![solu 2](https://github.com/Dorian-kw/Dorian_K-Troubleshooting-Web/assets/156319237/7611f948-ba46-42c7-a593-53e4dd444a45)
+
+* Redémarrer l'apache grâce au commande "apache2ctl stop" suivis de "apache2ctl start".
+Puis retourner sur le client-1 et effectuer la commande "links http://www.formation.lab/" pour vérifier si mes modifications 
+ on marcher et la page par défaut est bien afficher. De plus les paquets sur Wireshark sont bien transmis et reçu.
 
 
